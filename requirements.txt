@@ -1,0 +1,4 @@
+pipecat-ai[webrtc,elevenlabs,google,silero]==1.16.0
+starlette>=0.40
+uvicorn>=0.32
+python-dotenv>=1.0

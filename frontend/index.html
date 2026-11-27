@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slotline · Voice front desk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%230d3b36'/><path d='M4 6v4M8 3v10M12 6v4' stroke='%23c8f26a' stroke-width='1.8' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 10v8M14 5v18M21 10v8"/></svg>
+      <span>Slotline</span>
+    </div>
+    <p id="status" class="status" data-state="idle" role="status">Ready</p>
+  </header>
+
+  <main>
+    <p id="notice" class="notice" role="alert" hidden></p>
+
+    <section class="call" aria-label="Voice call">
+      <div class="call-top">
+        <h1>Say when.<br>We’ll book it.</h1>
+        <canvas id="wave" width="640" height="120" aria-hidden="true"></canvas>
+        <div class="controls">
+          <button id="talk" class="talk" type="button">Start call</button>
+          <button id="mute" class="mute" type="button" aria-pressed="false" hidden>Mute</button>
+        </div>
+      </div>
+      <ol id="transcript" class="transcript" aria-live="polite"></ol>
+      <p id="hint" class="hint">Try “I need a skin doctor tomorrow evening.”</p>
+    </section>
+
+    <section class="slip" aria-label="Appointment" data-stage="collecting">
+      <div class="slip-head">
+        <h2>Appointment</h2>
+        <span id="stage">Open</span>
+      </div>
+      <p class="when"><span id="f-time">--:--</span><small id="f-date">Date to be chosen</small></p>
+      <dl>
+        <div><dt>Patient</dt><dd id="f-patient_name"></dd></div>
+        <div><dt>Doctor</dt><dd id="f-doctor_name"></dd></div>
+        <div><dt>Specialty</dt><dd id="f-specialty"></dd></div>
+        <div><dt>Reason</dt><dd id="f-reason"></dd></div>
+      </dl>
+      <div class="tear" aria-hidden="true"></div>
+      <p class="ref"><span>Booking ID</span><strong id="f-id">Pending</strong></p>
+      <div class="stamp" aria-hidden="true">Booked</div>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Availability</h2>
+        <div id="days" class="days" role="group" aria-label="Choose a date"></div>
+      </div>
+      <div class="scroll"><div id="grid" class="grid"><p class="empty">Loading times…</p></div></div>
+      <p class="legend"><i class="k open"></i>Open<i class="k held"></i>In this call<i class="k taken"></i>Unavailable</p>
+    </section>
+
+    <section class="booked" aria-labelledby="booked-title">
+      <h2 id="booked-title">Booked <span id="count">0</span></h2>
+      <ul id="list"></ul>
+    </section>
+  </main>
+
+  <audio id="agent-audio" autoplay></audio>
+  <script src="app.js"></script>
+</body>
+</html>
